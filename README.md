@@ -39,14 +39,6 @@ This command will run various code quality and formatting tools to ensure your c
  nox -s tests 
 ```
 
-This command will run the test suite to ensure everything is working as expected.
-
-```bash
- nox -s lock 
-```
-
-This command will update the lock files for your dependencies to ensure you have the latest compatible versions.
-
 
 4. (Optional) (But recommended) Set up pre-commit hooks to automatically run code quality checks before each commit:
 

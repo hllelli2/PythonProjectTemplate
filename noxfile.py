@@ -30,7 +30,6 @@ nox.options.reuse_existing_virtualenvs = True
 nox.options.default_venv_backend = "uv"
 
 
-
 def uv(session, *args):
     """Run uv commands inside a nox session."""
     session.run("uv", *args, "--active", external=True)
@@ -149,6 +148,19 @@ def isort_check(session):
     session.run("isort", PACKAGE_NAME, "tests", "--check-only")
 
 
+@nox.session(python=PYTHON_VERSION)
+def precommit(session):
+    """
+    Equivalent of:
+      make precommit
+    """
+
+    session.notify("ruff_check")
+    session.notify("black_check")
+    session.notify("mypy_check")
+    session.notify("tomlsort_check")
+
+
 #
 # Testing
 #
@@ -191,6 +203,22 @@ def pytest_loud(session):
         "--cov-report=term-missing",
         "tests",
     )
+
+
+@nox.session(python=PYTHON_VERSION)
+def github_actions_tests(session):
+    """
+    Same as tests but with more verbose pytest output for better debugging in CI.
+
+    and no cloud nextflow check as this repo relies on non-downloaded modules.
+
+    """
+
+    session.notify("ruff_check")
+    session.notify("black_check")
+    session.notify("mypy_check")
+    session.notify("tomlsort_check")
+    session.notify("pytest_loud")
 
 
 #
