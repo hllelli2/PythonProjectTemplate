@@ -111,6 +111,20 @@ def chores(session):
     session.notify("mypy_check")
 
 
+@nox.session(python=PYTHON_VERSION)
+def github_actions_chores(session):
+    """
+    Same as chores but with more verbose pytest output for better debugging in CI.
+
+    """
+
+    session.notify("isort_fixes")
+    session.notify("ruff_fixes")
+    session.notify("black_fixes")
+    session.notify("tomlsort_fixes")
+    session.notify("mypy_check")
+
+
 #
 # Checks / linting
 #
@@ -209,8 +223,6 @@ def pytest_loud(session):
 def github_actions_tests(session):
     """
     Same as tests but with more verbose pytest output for better debugging in CI.
-
-    and no cloud nextflow check as this repo relies on non-downloaded modules.
 
     """
 
